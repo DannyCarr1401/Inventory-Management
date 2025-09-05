@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resale Inventory PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0ea5a4">
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;margin:0;padding:16px;background:#f8fafc;color:#0f172a}
+    header{display:flex;gap:12px;align-items:center}
+    h1{font-size:20px;margin:0}
+    .card{background:white;border-radius:10px;padding:12px;margin-top:12px;box-shadow:0 2px 6px rgba(2,6,23,0.08)}
+    input,select,textarea,button{font-size:14px;padding:8px;margin-top:6px;width:100%;box-sizing:border-box}
+    .row{display:flex;gap:8px}
+    .col{flex:1}
+    img.preview{max-width:120px;border-radius:6px}
+    .inventory-list{margin-top:12px}
+    .item{display:flex;gap:12px;align-items:center;padding:8px;border-radius:8px;background:#fff;margin-bottom:8px}
+    .small{font-size:12px;color:#475569}
+    .actions{display:flex;gap:6px}
+    .btn{background:#0ea5a4;color:white;border:none;padding:8px;border-radius:6px;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid #94a3b8;color:#0f172a}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Resale Inventory — PWA Prototype</h1>
+  </header>
+
+  <div class="card">
+    <strong>Scan & Add Item</strong>
+    <div style="margin-top:8px;">
+      <input id="photoInput" accept="image/*" type="file" capture="environment">
+    </div>
+    <div class="row" style="margin-top:8px;">
+      <div class="col">
+        <label>Generated SKU</label>
+        <input id="sku" readonly>
+        <label>Category</label>
+        <input id="category" placeholder="e.g. Dress, Jeans">
+        <label>Brand</label>
+        <input id="brand" placeholder="e.g. Zara">
+        <label>Size</label>
+        <input id="size" placeholder="e.g. M / 10">
+        <label>Condition</label>
+        <select id="condition">
+          <option>New</option><option>Like New</option><option>Good</option><option>Fair</option>
+        </select>
+      </div>
+      <div style="width:140px;text-align:center">
+        <div id="imgWrap"></div>
+        <button id="autoFillBtn" class="btn" style="margin-top:8px">Auto-fill (AI)</button>
+      </div>
+    </div>
+    <label>Storage location (bin/shelf)</label>
+    <input id="location" placeholder="e.g. Bin A3">
+    <label>Cost (£)</label>
+    <input id="cost" type="number" step="0.01" placeholder="e.g. 2.50">
+    <label>Suggested price (£)</label>
+    <input id="price" type="number" step="0.01">
+    <div style="display:flex;gap:8px;margin-top:8px">
+      <button id="saveBtn" class="btn">Save to inventory</button>
+      <button id="clearBtn" class="btn ghost">Clear</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <strong>Inventory</strong>
+      <div style="display:flex;gap:8px">
+        <input id="search" placeholder="Search SKU, brand, category..." style="width:220px">
+        <button id="exportCsv" class="btn ghost">Export CSV</button>
+        <button id="importSample" class="btn">Add sample items</button>
+      </div>
+    </div>
+
+    <div id="list" class="inventory-list"></div>
+  </div>
+
+  <div class="card small">
+    <strong>Notes</strong>
+    <ul>
+      <li>This prototype stores inventory locally in your browser (localStorage). It's free and private to your device.</li>
+      <li>The "Auto-fill (AI)" button is a placeholder that can be wired to an AI image recognition API (OpenAI/Google Vision). See README in the downloaded package for integration instructions.</li>
+      <li>Installable: open this page in your phone browser and choose "Add to Home screen" to install as an app.</li>
+    </ul>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
